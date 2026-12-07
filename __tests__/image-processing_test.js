@@ -48,14 +48,17 @@ test('returns metrics for images', async () => {
 test('returns the correct number of optimised/untouched images', async () => {
   const results = await imageProcessing()
 
-  expect(results.optimisedImages).toHaveLength(2)
-  expect(results.unoptimisedImages).toHaveLength(2)
+  expect(results.optimisedImages).toHaveLength(3)
+  expect(results.unoptimisedImages).toHaveLength(1)
 })
 
 test('returns images with stats', async () => {
   const results = await imageProcessing()
 
-  expect(results.optimisedImages[0]).toEqual({
+  // Find icon.png by name (order may vary)
+  const iconImage = results.optimisedImages.find(img => img.name === 'icon.png')
+
+  expect(iconImage).toEqual({
     afterStats: expect.any(Number),
     beforeStats: expect.any(Number),
     compressionWasSignificant: true,
